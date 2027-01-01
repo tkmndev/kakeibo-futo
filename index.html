@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>家計簿封筒</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2f5a4b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+// アイコンから開いたときだけ、すぐに家計簿封筒へ進む。ふつうのブラウザで開いたときは、この入口ページを見せる
+const APP = 'https://claude.ai/artifact/Ngcg2frxU3oKwYcThyUQMT';
+const opened = new URLSearchParams(location.search).has('open') || matchMedia('(display-mode: standalone)').matches;
+if (opened) location.replace(APP);
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 20px;background:#2f5a4b;color:#fff;font:500 17px/1.65 "Hiragino Sans","Noto Sans JP",sans-serif}
+main{width:100%;max-width:400px;display:grid;gap:16px;justify-items:center}
+img{width:148px;height:148px;margin-bottom:-4px}
+h1{margin:0;font-size:32px;line-height:1.2;font-weight:800}
+p{margin:0}
+a,button{display:grid;place-items:center;width:100%;min-height:56px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+a{background:#dcb076;color:#3a270f;text-decoration:none}
+button{background:none;border:2px solid #dcb076;color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{width:100%;background:#224437;border-radius:10px;padding:16px 18px}
+h2{margin:0 0 6px;font-size:17px;line-height:1.4}
+ol{margin:0;padding-left:1.4em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.svg" alt="">
+<h1>家計簿封筒</h1>
+<p id="st" role="status"></p>
+<a id="go" href="https://claude.ai/artifact/Ngcg2frxU3oKwYcThyUQMT">家計簿封筒を開く</a>
+<button id="add" type="button" hidden>このスマホにインストール</button>
+<section id="how">
+<h2>アプリとして入れる手順</h2>
+<ol>
+<li>AndroidのChromeで、右上の「︙」を押す</li>
+<li>「ホーム画面に追加」か「インストールしてショートカットを作成」を押す</li>
+<li>「インストール」を選ぶ</li>
+</ol>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+if (opened) { $('how').hidden = true; $('st').textContent = '開いています。進まないときは下を押してください。'; }
+// Chromeがインストールできると判断したときだけ、ボタンを出す
+let ask = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (!opened) $('add').hidden = false; });
+$('add').addEventListener('click', async () => {
+  if (!ask) return;
+  const e = ask; ask = null; $('add').hidden = true;
+  await e.prompt();
+});
+addEventListener('appinstalled', () => { $('add').hidden = true; $('how').hidden = true; $('st').textContent = 'インストールしました。アプリ一覧から開けます。'; });
+</script>
+</body>
+</html>
