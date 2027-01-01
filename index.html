@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>家計簿封筒</title>
+<title>封筒家計簿</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>
-// アイコンから開いたときだけ、すぐに家計簿封筒へ進む。ふつうのブラウザで開いたときは、この入口ページを見せる
+// アイコンから開いたときだけ、すぐに封筒家計簿へ進む。ふつうのブラウザで開いたときは、この入口ページを見せる
 const APP = 'https://claude.ai/artifact/Ngcg2frxU3oKwYcThyUQMT';
 const opened = new URLSearchParams(location.search).has('open') || matchMedia('(display-mode: standalone)').matches;
 if (opened) location.replace(APP);
@@ -35,9 +35,9 @@ ol{margin:0;padding-left:1.4em}
 <body>
 <main>
 <img src="icon.svg" alt="">
-<h1>家計簿封筒</h1>
+<h1>封筒家計簿</h1>
 <p id="st" role="status"></p>
-<a id="go" href="https://claude.ai/artifact/Ngcg2frxU3oKwYcThyUQMT">家計簿封筒を開く</a>
+<a id="go" href="https://claude.ai/artifact/Ngcg2frxU3oKwYcThyUQMT">封筒家計簿を開く</a>
 <button id="add" type="button" hidden>このスマホにインストール</button>
 <section id="how">
 <h2>アプリとして入れる手順</h2>

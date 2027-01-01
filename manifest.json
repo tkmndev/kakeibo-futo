@@ -1,6 +1,6 @@
 {
-  "name": "家計簿封筒",
-  "short_name": "家計簿封筒",
+  "name": "封筒家計簿",
+  "short_name": "封筒家計簿",
   "lang": "ja",
   "start_url": "./?open",
   "scope": "./",
